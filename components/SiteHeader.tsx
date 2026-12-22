@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function SiteHeader() { return <header className="top"><div className="wrap nav"><Link href="/" className="brand"><span className="seal">仙</span><span><b>TIÊN THƯ CÁC</b><small>THƯ VIỆN HUYỀN HUYỄN</small></span></Link><nav className="links"><Link href="/">Trang chủ</Link><Link href="/library">Thư viện</Link><Link href="/login">Quản trị</Link></nav></div></header>; }
