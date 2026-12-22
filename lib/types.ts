@@ -1,0 +1,2 @@
+export type Story = { id:string; slug:string; title:string; description:string|null; genres:string[]; cover_url:string|null; status:'draft'|'published'; published_at:string|null; created_at:string; chapters?:Chapter[]; };
+export type Chapter = { id:string; story_id:string; chapter_number:number; title:string; content:string; status:'draft'|'published'; published_at:string|null; created_at:string; };
