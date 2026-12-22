@@ -1,0 +1,7 @@
+import { createClient as createSupabase } from '@supabase/supabase-js';
+import type { Story, Chapter } from './types';
+function db(){const url=process.env.NEXT_PUBLIC_SUPABASE_URL;const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;if(!url||!key)return null;return createSupabase(url,key);}
+export async function getPublishedStories():Promise<Story[]>{const s=db();if(!s)return[];const {data}=await s.from('stories').select('id,slug,title,description,genres,cover_url,status,published_at,created_at,chapters(id)').eq('status','published').order('published_at',{ascending:false});return(data||[]) as unknown as Story[];}
+export async function getStory(slug:string):Promise<Story|null>{const s=db();if(!s)return null;const {data}=await s.from('stories').select('*').eq('slug',slug).eq('status','published').maybeSingle();return data as Story|null;}
+export async function getChapters(storyId:string):Promise<Chapter[]>{const s=db();if(!s)return[];const {data}=await s.from('chapters').select('*').eq('story_id',storyId).eq('status','published').order('chapter_number');return(data||[]) as Chapter[];}
+export async function getChapter(slug:string,n:number){const story=await getStory(slug);if(!story)return null;const chapters=await getChapters(story.id);const i=chapters.findIndex(c=>c.chapter_number===n);if(i<0)return null;return{story,chapter:chapters[i],prev:i>0?chapters[i-1].chapter_number:null,next:i<chapters.length-1?chapters[i+1].chapter_number:null};}
