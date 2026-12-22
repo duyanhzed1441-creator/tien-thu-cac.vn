@@ -1,0 +1,23 @@
+-- Tien Thu Cac v2.0 — PostgreSQL schema and row-level security
+create extension if not exists pgcrypto;
+create table if not exists public.profiles(id uuid primary key references auth.users(id) on delete cascade,role text not null default 'reader' check(role in('reader','admin')),created_at timestamptz not null default now());
+create or replace function public.is_admin() returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from public.profiles where id=auth.uid() and role='admin'); $$;
+create table if not exists public.stories(id uuid primary key default gen_random_uuid(),slug text not null unique check(slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),title text not null,description text,genres text[] not null default '{}',cover_url text,status text not null default 'draft' check(status in('draft','published')),published_at timestamptz,created_by uuid references auth.users(id) on delete set null,created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+create table if not exists public.chapters(id uuid primary key default gen_random_uuid(),story_id uuid not null references public.stories(id) on delete cascade,chapter_number integer not null check(chapter_number>0),title text not null,content text not null,status text not null default 'draft' check(status in('draft','published')),published_at timestamptz,created_by uuid references auth.users(id) on delete set null,created_at timestamptz not null default now(),updated_at timestamptz not null default now(),unique(story_id,chapter_number));
+create index if not exists stories_publication_idx on public.stories(status,published_at desc);
+create index if not exists chapters_story_order_idx on public.chapters(story_id,chapter_number);
+alter table public.profiles enable row level security;alter table public.stories enable row level security;alter table public.chapters enable row level security;
+create policy "profiles_read_self" on public.profiles for select to authenticated using(id=auth.uid() or public.is_admin());
+create policy "stories_read_published" on public.stories for select to anon,authenticated using(status='published' or public.is_admin());
+create policy "stories_admin_insert" on public.stories for insert to authenticated with check(public.is_admin());
+create policy "stories_admin_update" on public.stories for update to authenticated using(public.is_admin()) with check(public.is_admin());
+create policy "stories_admin_delete" on public.stories for delete to authenticated using(public.is_admin());
+create policy "chapters_read_published" on public.chapters for select to anon,authenticated using(public.is_admin() or(status='published' and exists(select 1 from public.stories s where s.id=story_id and s.status='published')));
+create policy "chapters_admin_insert" on public.chapters for insert to authenticated with check(public.is_admin());
+create policy "chapters_admin_update" on public.chapters for update to authenticated using(public.is_admin()) with check(public.is_admin());
+create policy "chapters_admin_delete" on public.chapters for delete to authenticated using(public.is_admin());
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('story-covers','story-covers',true,5242880,array['image/jpeg','image/png','image/webp']) on conflict(id) do update set public=true,file_size_limit=5242880,allowed_mime_types=array['image/jpeg','image/png','image/webp'];
+create policy "story_covers_public_read" on storage.objects for select to anon,authenticated using(bucket_id='story-covers');
+create policy "story_covers_admin_upload" on storage.objects for insert to authenticated with check(bucket_id='story-covers' and public.is_admin());
+create policy "story_covers_admin_update" on storage.objects for update to authenticated using(bucket_id='story-covers' and public.is_admin()) with check(bucket_id='story-covers' and public.is_admin());
+create policy "story_covers_admin_delete" on storage.objects for delete to authenticated using(bucket_id='story-covers' and public.is_admin());
