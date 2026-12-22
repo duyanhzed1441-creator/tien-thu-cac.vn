@@ -19,7 +19,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-hei
 h1{font-size:58px;margin:18px 0}
 h1 em{color:var(--gold);font-style:normal}
 .hero p,.muted{color:var(--muted);max-width:570px}
-.hero-art{height:310px;border:1px solid #e4dccb;border-radius:4px;background:radial-gradient(ellipse at center,#eee7d9 0,#f6f3ec 48%,#f7f6f2 78%);display:grid;place-items:center;position:relative}
+.hero-art{height:310px;border:1px solid #e4dccb;border-radius:4px;background:#e8e3d8 url('/images/thien-khuyet-cover.jpg') center 43%/cover no-repeat;display:grid;place-items:center;position:relative;overflow:hidden}.hero-art:after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(20,20,18,.42));pointer-events:none}.hero-art .art-caption{z-index:1;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.55)}
 .moon{font-size:120px;color:#a58a5b;opacity:.65}
 .art-caption{position:absolute;bottom:20px;font-size:9px;letter-spacing:2.5px;color:#857653}
 .goldbtn{display:inline-block;border:1px solid #92713b;border-radius:5px;background:#92713b;color:#fff;padding:10px 19px;font-size:12px;letter-spacing:.2px;cursor:pointer;transition:background .2s}
