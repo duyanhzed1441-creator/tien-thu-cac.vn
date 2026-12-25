@@ -1,56 +1,156 @@
-import Image from "next/image";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "Chương 31 – Hàn Vân Kiếm Cốt | Tiên Thư Các",
-  description: "Bản xem thử cách chèn tranh minh họa xen giữa nội dung chương Thiên Khuyết.",
+export const metadata: Metadata = {
+  title: "Chương 31: Hàn Vân Kiếm Cốt | Tiên Thư Các",
+  description: "Thiên Khuyết – Chương 31: Hàn Vân Kiếm Cốt.",
 };
 
-export default function PhilongPreviewPage() {
+const paragraphs = [
+"Gió từ An Dương Vọng Nguyệt Hồ thổi lên, men theo sườn núi rồi tràn qua những rặng tùng già trên Hàn Vân Phong.",
+"Trời vừa sáng, tuyết đọng trên mái ngói đã tan thành từng giọt nước nhỏ. Dọc theo con đường đá dẫn lên sườn núi, vài người khoác áo bông dày đang gánh những sọt củi vừa chặt từ rừng phía sau trở về. Xa hơn một chút, tiếng búa nện vào sắt thép vọng ra từ khu lò rèn, hòa cùng tiếng người gọi nhau chuyển hàng dưới chân núi.",
+"Hàn Vân Phong không phải một nơi hoàn toàn tách biệt với thế tục.",
+"Phí Gia đã ở đây nhiều đời, nhưng người trong tộc vẫn phải ăn uống, vẫn cần củi lửa, muối gạo, vẫn phải lo chuyện mua bán và vận chuyển. Những người có thể ngự không phi hành, một kiếm vượt núi, suy cho cùng cũng chỉ chiếm một phần rất nhỏ. Phần lớn con cháu Phí Gia vẫn phải đi qua con đường đá quanh co này, tự mình làm những việc cần làm để duy trì cuộc sống.",
+"Trên một khoảng đất bằng phía đông sườn núi, tiếng kiếm gỗ va chạm vang lên liên tiếp.",
+"Hai thiếu niên đang giao thủ.",
+"Người đứng bên trái mặc áo ngắn màu xám, dáng người hơi thấp, hai tay cầm kiếm, mỗi lần xuất thủ đều cố gắng dùng sức đè đối phương. Người còn lại mặc trường sam xanh sẫm, tay áo đã thấm một lớp mồ hôi mỏng. Hắn không vội phản kích, chỉ nghiêng người tránh né, thỉnh thoảng dùng sống kiếm gạt đi đường kiếm của đối phương.",
+"Đến khi thiếu niên áo xám dồn toàn bộ sức lực vào một nhát chém ngang, người mặc trường sam mới bước lên nửa bước.",
+"Kiếm gỗ trong tay hắn khẽ chuyển.",
+"Một tiếng cộc vang lên.",
+"Thanh kiếm của đối phương bị đánh lệch, mũi kiếm chệch khỏi vị trí vốn định đánh tới. Ngay sau đó, thanh kiếm còn lại đã dừng trước ngực thiếu niên áo xám, cách lớp áo chưa đầy một gang tay.",
+"“Đến đây thôi.”",
+"Người mặc trường sam thu kiếm, lùi lại một bước.",
+"Thiếu niên áo xám cúi đầu nhìn thanh kiếm trong tay mình, vẻ mặt không cam lòng. Hắn đã luyện cùng một người suốt gần nửa canh giờ, vậy mà từ đầu đến cuối vẫn không thể chạm được vào vạt áo đối phương.",
+"“Đăng Khoa ca, huynh có thể dùng một chiêu khác không? Lần nào cũng là cách phá kiếm ấy, đệ đã biết trước rồi mà vẫn không tránh được.”",
+"Phí Đăng Khoa nhìn hắn, khóe miệng thoáng hiện ý cười.",
+"“Biết trước và làm được là hai chuyện khác nhau. Đệ biết ta sẽ gạt kiếm sang bên, nhưng mỗi lần xuất thủ vẫn để lộ vai phải. Nếu ta không đánh vào kiếm của đệ mà đổi sang đánh vào vai, kết quả cũng chẳng khác gì.”",
+"Thiếu niên áo xám cúi xuống nhìn vai mình, nhất thời không biết phản bác thế nào.",
+"Đăng Khoa không nói thêm. Hắn đặt thanh kiếm gỗ lên giá, cầm khăn lau mồ hôi trên trán rồi đi đến bên chiếc bàn đá đặt dưới gốc tùng. Trên bàn có một bình nước, hai chiếc chén sành và một quyển kiếm phổ đã cũ đến mức gáy sách gần như bung ra.",
+"Người vừa giao thủ với hắn tên là Phí Đăng Long, em trai ruột của hắn.",
+"Đăng Long nhỏ hơn anh vài tuổi, căn cơ không có gì đặc biệt nổi bật. Từ nhỏ cậu đã theo Đăng Khoa luyện kiếm, nhưng dù chăm chỉ đến đâu, khoảng cách giữa hai người vẫn ngày một rõ rệt. Có những động tác Đăng Khoa chỉ cần nhìn một lần đã có thể bắt chước được bảy tám phần, còn Đăng Long phải luyện đi luyện lại hàng chục lần mới miễn cưỡng làm đúng.",
+"Cậu không phải người lười biếng. Chỉ là có những thứ người khác dễ dàng đạt được, cậu phải dùng rất nhiều thời gian mới chạm tới.",
+"Đăng Long rót nước, uống một ngụm lớn rồi nhìn quyển kiếm phổ trên bàn.",
+"“Huynh lại xem quyển này à? Mấy trang cuối đã bị rách gần hết, chữ cũng mờ cả rồi. Trong Tàng Kinh Các có không ít kiếm phổ mới, sao huynh không đổi một quyển khác?”",
+"“Kiếm phổ mới chưa chắc đã tốt hơn. Quyển này có vài chỗ ghi chép không đầy đủ, nhưng những thứ còn lại vẫn đáng để xem.”",
+"“Đệ thấy huynh đã xem nó không biết bao nhiêu lần rồi.”",
+"“Vậy mà vẫn có chỗ chưa hiểu.”",
+"Đăng Khoa vừa nói vừa lật một trang giấy. Trên đó là hình vẽ một người cầm kiếm, nét mực đã nhòe, bên cạnh có vài dòng chú giải ngắn. Hắn nhìn một lúc rồi dùng ngón tay gõ nhẹ lên phần cổ tay của hình vẽ.",
+"“Đệ nhìn chỗ này. Người viết muốn nói rằng khi chuyển từ thế thủ sang thế công, cổ tay không nên lập tức xoay hết biên độ. Nếu làm vậy, kiếm sẽ đi nhanh hơn nhưng lực bị tản. Hắn để lại một khoảng dừng rất nhỏ, dùng vai và khuỷu tay dẫn lực xuống thân kiếm. Động tác nhìn qua không có gì đặc biệt, nhưng khi gặp đối thủ thực sự, khoảng dừng ấy có thể quyết định một kiếm có chạm được vào người hay không.”",
+"Đăng Long nghiêng đầu nhìn theo, càng nhìn càng cảm thấy khó hiểu.",
+"“Chỉ một chút khác biệt như vậy mà có thể tạo ra khác biệt lớn đến thế sao?”",
+"“Trong kiếm đạo, đôi khi chỉ một tấc cũng đủ phân sinh tử. Đệ không cần hiểu ngay, cứ thử luyện trước đã.”",
+"Đăng Long gật đầu, trong lòng vẫn còn chút mơ hồ. Cậu cầm chén nước uống thêm một ngụm, sau đó nhìn ra phía dưới sườn núi.",
+"Một đoàn người đang đi lên.",
+"Dẫn đầu là một trung niên mặc áo vải màu nâu, bên hông đeo túi đựng sổ sách. Phía sau ông ta có bốn người khiêng những chiếc hòm gỗ dài, bên ngoài dán giấy niêm phong. Nhìn cách ăn mặc, có thể nhận ra họ vừa trở về từ một chuyến đi xa.",
+"Đăng Khoa đặt quyển kiếm phổ xuống.",
+"“Người của kho hàng trở về rồi.”",
+"Đăng Long nhìn theo, nhận ra người đi đầu là quản sự phụ trách việc vận chuyển linh thạch của gia tộc. Cậu lập tức đứng dậy, phủi bụi trên áo rồi cùng anh trai đi xuống.",
+"Trong đại sảnh phía đông, mấy vị trưởng bối đã ngồi chờ từ trước.",
+"Trên bàn đặt một tấm bản đồ vẽ khu vực bờ bắc An Dương Vọng Nguyệt Hồ. Những đường mực đỏ đánh dấu các tuyến vận chuyển, còn một số vị trí được khoanh tròn bằng mực đen. Bên cạnh bản đồ là một cuốn sổ dày ghi chép sản lượng linh thạch và các khoản chi tiêu trong mấy tháng gần đây.",
+"Người quản sự vừa bước vào đã cúi người hành lễ.",
+"“Khởi bẩm chư vị trưởng lão, chuyến hàng lần này đã đưa về đủ số linh thạch thu được tại hai điểm khai thác. Có điều, tuyến đường phía đông gặp một chút trở ngại. Người của trấn bên không cho đoàn xe đi qua như trước, nói rằng khu vực ấy đã được một thế lực khác nhận quản lý.”",
+"Một vị trưởng lão ngồi bên trái cau mày.",
+"“Trước đây tuyến đường ấy do mấy nhà cùng sử dụng, chưa từng có chuyện ai đứng ra ngăn cản. Bọn họ dựa vào đâu mà tự ý thay đổi quy củ?”",
+"Quản sự mở sổ, lật đến một trang đã được đánh dấu.",
+"“Đối phương nói rằng đã bỏ tiền tu sửa đường núi, lại có người của họ đóng giữ ở đó. Nếu muốn tiếp tục vận chuyển, chúng ta phải nộp thêm một phần phí thông hành. Ta đã thương lượng, nhưng bên kia không chịu nhượng bộ.”",
+"“Thêm bao nhiêu?”",
+"Quản sự đọc ra một con số.",
+"Trong đại sảnh lập tức yên tĩnh.",
+"Một vị trưởng lão khác cầm cuốn sổ lên xem, sau đó chậm rãi đặt xuống. Khoản phí ấy không đến mức khiến Phí Gia lập tức cạn kiệt, nhưng nếu kéo dài vài năm, số tài nguyên mất đi sẽ không nhỏ. Mà những năm gần đây, gia tộc vốn đã phải chia nhỏ nguồn lực để duy trì các điểm khai thác, nuôi dưỡng đệ tử trẻ tuổi và sửa chữa những nơi bị hư hại.",
+"Phí Gia không thiếu người có thể cầm kiếm, nhưng người thực sự đủ khả năng gánh vác một phương diện trong gia tộc lại không nhiều.",
+"Một vị trưởng lão nhìn về phía chủ vị.",
+"“Ta cho rằng trước mắt không nên vì một tuyến đường mà gây xung đột. Khoản phí này có thể thương lượng thêm, nếu không được thì tạm thời chuyển hàng qua đường phía nam. Tuy xa hơn một chút, nhưng ít nhất không phải để người khác nắm được điểm yếu.”",
+"Người ngồi chủ vị không lập tức đáp lời. Ông nhìn bản đồ hồi lâu, ánh mắt dừng lại ở những đường mực đỏ chạy dọc bờ hồ.",
+"“Đường phía nam cũng không phải của riêng chúng ta. Nếu hôm nay nhượng bộ một nơi, ngày mai sẽ có người khác tìm đến. Phí Gia không thể cứ mỗi lần gặp chuyện lại đổi đường.”",
+"Một trưởng lão khác thở dài.",
+"“Không nhượng bộ thì phải có người đủ sức giữ đường. Mấy năm nay, số người có thể điều động trong tộc đều đã có việc. Nếu rút thêm người khỏi Hàn Vân Phong, những nơi khác sẽ ra sao?”",
+"Câu nói ấy khiến không khí trong đại sảnh càng thêm nặng nề.",
+"Phí Gia từng có thời kỳ hưng thịnh, nhưng những gì còn lại đến hôm nay không đủ để gia tộc muốn làm gì cũng được. Họ có địa bàn, có người tu luyện, có những mối quan hệ lâu năm quanh hồ, nhưng những thứ ấy không thể tự biến thành thực lực. Mỗi năm đều có những khoản phải chi, mỗi lần xảy ra tranh chấp đều phải cân nhắc xem liệu cái giá phải trả có vượt quá lợi ích nhận được hay không.",
+"Đăng Khoa đứng bên ngoài cửa, nghe được gần hết cuộc bàn bạc.",
+"Hắn không bước vào. Những việc này chưa đến lượt hắn quyết định, nhưng hắn hiểu vì sao các trưởng bối lại khó xử. Gia tộc cần tài nguyên để nuôi dưỡng lớp trẻ, nhưng muốn có tài nguyên lại phải bảo vệ những con đường vận chuyển. Muốn bảo vệ con đường, lại cần người đủ mạnh. Mọi thứ quấn lấy nhau, thiếu một mắt xích cũng khiến những việc còn lại trở nên khó khăn.",
+"Đăng Long đứng bên cạnh, khẽ hỏi:",
+"“Chúng ta có thể đánh bại những người kia không?”",
+"Đăng Khoa nhìn cậu một lát rồi mới trả lời:",
+"“Có thể đánh bại vài người không có nghĩa là có thể giữ được cả con đường. Nếu đối phương còn có người mạnh hơn, hoặc có thế lực khác đứng sau, chúng ta thắng một trận cũng chẳng giải quyết được gì.”",
+"“Vậy chẳng lẽ cứ để họ lấy tài nguyên của mình?”",
+"“Đệ cho rằng các trưởng bối không muốn sao?”",
+"Đăng Long im lặng.",
+"Đăng Khoa đưa mắt nhìn về phía đại sảnh. Qua cánh cửa mở hé, hắn thấy một trưởng lão đang dùng bút đánh dấu lại những khoản chi trong sổ sách. Nét mặt người ấy không có vẻ tức giận, chỉ lộ ra sự mệt mỏi của một người đã phải tính toán quá nhiều thứ trong thời gian dài.",
+"“Đệ còn nhỏ, có thể nghĩ rằng chỉ cần kiếm trong tay đủ nhanh thì mọi chuyện đều giải quyết được. Nhưng một gia tộc không chỉ có một người cầm kiếm. Sau lưng người ấy còn có hàng trăm người cần ăn, cần mặc, cần tu luyện, cần sống qua ngày.”",
+"Đăng Long ngẩng đầu nhìn anh trai.",
+"“Vậy sau này nếu đệ đủ mạnh, có phải sẽ không còn ai dám bắt nạt Phí Gia nữa không?”",
+"Đăng Khoa không trả lời ngay.",
+"Hắn nhìn xuống thanh kiếm gỗ đang cầm trong tay em trai, sau đó đưa tay chỉnh lại phần dây buộc ở cổ tay cậu.",
+"“Đủ mạnh là một chuyện. Có thể giữ được những gì mình muốn bảo vệ lại là chuyện khác. Đệ cứ luyện kiếm cho tốt trước đã. Những chuyện còn lại, đến khi hiểu được rồi hãy nghĩ.”",
+"Đăng Long gật đầu, không hỏi thêm.",
+"Đúng lúc ấy, trong đại sảnh vang lên tiếng gọi.",
+"“Đăng Khoa, vào đây.”",
+"Hắn cùng em trai bước vào, lần lượt hành lễ với các trưởng bối.",
+"Người ngồi chủ vị nhìn hắn, ánh mắt có phần ôn hòa hơn so với lúc bàn chuyện vận chuyển.",
+"“Ta nghe nói mấy ngày trước con đã hoàn thành phần khảo nghiệm kiếm pháp ở Thanh Kiếm Sơn. Kết quả thế nào?”",
+"Đăng Khoa đáp:",
+"“Đệ tử còn một vài chỗ chưa đạt yêu cầu. Đường kiếm có thể hoàn thành, nhưng khi đối mặt với người có cảnh giới cao hơn, lực vận chuyển vẫn chưa đủ ổn định.”",
+"Một trưởng lão nghe vậy liền bật cười.",
+"“Người khác nếu đạt được thành tích như con, e rằng đã sớm vui mừng đến mức không ngủ được. Con lại chỉ nhìn thấy những chỗ chưa tốt của mình.”",
+"Đăng Khoa không tỏ vẻ đắc ý, chỉ cúi đầu.",
+"“Đệ tử còn kém xa các vị tiền bối.”",
+"Vị trưởng lão ấy nhìn hắn thêm một lát, sau đó lấy từ trong tay áo ra một phong thư.",
+"“Vừa rồi có người đưa đến. Là thư mời từ một vị kiếm tu đang ở phía nam đại châu. Ông ấy từng nghe nói về kiếm pháp của con, muốn gặp mặt để khảo nghiệm một lần. Nếu được đối phương chỉ điểm, con có thể sẽ có thêm cơ hội tiến bộ.”",
+"Đăng Khoa nhận lấy phong thư.",
+"Giấy thư không dày, bên ngoài chỉ có một dấu ấn màu bạc. Nét chữ trên phong thư rất thanh thoát, không có tên tông môn hay gia tộc, chỉ ghi rõ người nhận là Phí Đăng Khoa.",
+"Hắn nhìn dấu ấn một lát rồi mở thư.",
+"Bên trong chỉ có vài dòng ngắn, hẹn một ngày gặp mặt tại một địa điểm cách Hàn Vân Phong không xa. Người viết không nói nhiều về thân phận, cũng không nhắc đến điều kiện gì khác, chỉ yêu cầu hắn mang theo thanh kiếm thường dùng nhất.",
+"Đăng Khoa đọc xong, gấp thư lại.",
+"“Con có muốn đi không?” người ngồi chủ vị hỏi.",
+"Đăng Khoa nhìn phong thư trong tay. Hắn vốn đã nghe nói về vị kiếm tu này, nhưng chưa từng nghĩ đối phương sẽ chủ động gửi lời mời. Nếu có thể được một người như vậy chỉ điểm, đối với hắn quả thực là cơ hội khó gặp.",
+"“Đệ tử muốn đi.”",
+"“Vậy hãy chuẩn bị cho tốt. Chuyến này không cần mang theo nhiều người. Ta sẽ sắp xếp một hộ vệ đi cùng con.”",
+"Đăng Khoa cúi đầu nhận lệnh.",
+"Đăng Long đứng bên cạnh, nhìn phong thư trong tay anh trai, trong lòng vừa vui mừng vừa có chút ngưỡng mộ. Cậu biết mình khó có cơ hội nhận được một lời mời như vậy. Nhưng nghĩ đến việc anh trai có thể gặp được người giỏi kiếm đạo hơn, cậu vẫn cảm thấy phấn khởi.",
+"Rời khỏi đại sảnh, cậu đi theo Đăng Khoa một đoạn rồi mới lên tiếng:",
+"“Huynh có nghĩ vị tiền bối kia sẽ dạy huynh kiếm pháp mới không?”",
+"“Chưa biết. Có thể chỉ là khảo nghiệm, cũng có thể ông ấy muốn xem ta có phù hợp với một con đường nào đó hay không.”",
+"“Nếu thật sự được truyền thụ một môn kiếm pháp lợi hại, huynh nhất định phải nhớ về dạy đệ.”",
+"Đăng Khoa quay đầu nhìn em trai. Hắn thấy vẻ mặt nghiêm túc của cậu thì bật cười.",
+"“Đệ còn chưa luyện tốt những thứ hiện tại, đã nghĩ đến chuyện học kiếm pháp mới rồi sao?”",
+"“Đệ sẽ luyện tốt. Chỉ cần huynh dạy, đệ nhất định sẽ học được.”",
+"“Vậy thì đợi đến khi ta trở về, hãy cho ta xem tiến bộ của đệ.”",
+"Đăng Long lập tức gật đầu, như thể vừa nhận được một lời hứa rất quan trọng.",
+"Hai anh em tiếp tục đi dọc theo con đường đá. Nắng sớm xuyên qua tán tùng, rơi thành từng vệt sáng trên mặt đường phủ đầy lá khô. Phía dưới núi, An Dương Vọng Nguyệt Hồ trải rộng trong làn sương mỏng, những chiếc thuyền nhỏ đang nối nhau rời bến, hướng về các điểm khai thác và những thị trấn nằm ven bờ.",
+"Đăng Khoa dừng chân trên một khoảng đất cao, nhìn về phía mặt hồ.",
+"Hắn đã sống ở Hàn Vân Phong từ nhỏ, từng thấy những đoàn thương thuyền đến rồi đi, từng chứng kiến các gia tộc quanh hồ tranh giành bến bãi, linh mạch và những tuyến đường vận chuyển. Những chuyện ấy đối với hắn vốn chẳng có gì mới mẻ.",
+"Nhưng khi nhìn thấy những con thuyền nhỏ bé đang chậm rãi tiến vào vùng sương xa, hắn bỗng nhớ đến lời một vị trưởng bối từng nói: trên con đường tu luyện, người có thể đi xa không chỉ cần tư chất, mà còn phải biết mình muốn đi đến đâu.",
+"Hắn cúi đầu nhìn bàn tay cầm kiếm.",
+"Những năm qua, hắn đã luyện không biết bao nhiêu đường kiếm. Có những chiêu thức chỉ cần nhìn qua đã hiểu, cũng có những chiêu thức phải mất hàng tháng mới tìm được chút cảm giác. Hắn từng nghĩ rằng chỉ cần tiếp tục như vậy, một ngày nào đó mình sẽ chạm đến cảnh giới mà các tiền bối gọi là kiếm ý.",
+"Bây giờ, cơ hội dường như đã đến gần hơn một bước.",
+"“Đăng Khoa ca.”",
+"Tiếng gọi của Đăng Long kéo hắn trở về.",
+"“Đệ gọi huynh mấy lần rồi.”",
+"Đăng Khoa quay lại, thấy cậu đang cầm hai thanh kiếm gỗ. Một thanh là của cậu, thanh còn lại đã được thay mới, cán kiếm quấn dây vải màu đen.",
+"“Thanh này cho huynh. Cán kiếm cũ của huynh đã lỏng rồi, hôm qua đệ thấy người trong lò rèn làm ra mấy thanh mới nên xin một thanh.”",
+"Đăng Khoa nhận lấy thanh kiếm, thử nắm cán rồi khẽ xoay cổ tay. Trọng lượng và độ dài đều vừa phải, tuy chỉ là kiếm gỗ nhưng được làm khá cẩn thận.",
+"“Đệ tự chọn à?”",
+"“Vâng. Đệ đã thử mấy thanh, thanh này cầm thuận tay nhất.”",
+"Đăng Khoa nhìn em trai, rồi đặt thanh kiếm bên cạnh mình.",
+"“Đa tạ.”",
+"Đăng Long cười, vẻ mặt có chút tự hào.",
+"Hai người trở về sân luyện kiếm. Trước khi bắt đầu, Đăng Khoa lấy thanh kiếm mới đặt lên giá, còn thanh kiếm cũ thì cẩn thận lau sạch, không nỡ vứt đi.",
+"Ở phía xa, tiếng chuông từ đại sảnh vang lên, báo hiệu buổi nghị sự đã kết thúc. Những người trong tộc lần lượt rời khỏi các gian nhà, tiếp tục công việc thường ngày. Chuyện tuyến vận chuyển vẫn chưa được giải quyết, những khoản chi tiêu vẫn còn đó, và những khó khăn của Phí Gia cũng không vì một phong thư mà biến mất.",
+"Nhưng đối với Đăng Khoa, chuyến đi sắp tới có lẽ sẽ mở ra một con đường mới.",
+"Trên mặt bàn trong đại sảnh, phong thư thứ hai vẫn nằm dưới cuốn sổ ghi chép.",
+"Phong thư ấy không có dấu ấn màu bạc, cũng không ghi tên người gửi. Nó được đưa đến cùng chuyến hàng vừa trở về, bên ngoài chỉ có một dòng chữ nhỏ, nét mực đã nhòe đi vì hơi nước:",
+"“Việc liên quan đến Trì Chích Vân, xin Phí Gia sớm hồi âm.”"
+];
+
+export default function Chapter31Page() {
   return (
-    <main className="wrap" style={{ maxWidth: 900, padding: "38px 24px 90px" }}>
-      <div style={{ borderBottom: "1px solid #e7e5df", paddingBottom: 18, marginBottom: 38 }}>
-        <div className="eyebrow">THIÊN KHUYẾT · BẢN XEM THỬ MINH HỌA</div>
-        <div style={{ color: "#777", fontSize: 12, marginTop: 8 }}>Tuyến Phí Gia · Chương mở đầu</div>
-      </div>
-
+    <main className="wrap" style={{ maxWidth: 820, padding: "42px 24px 96px" }}>
       <article>
-        <div style={{ textAlign: "center", marginBottom: 42 }}>
+        <header style={{ textAlign: "center", marginBottom: 48 }}>
           <div className="eyebrow">THIÊN KHUYẾT</div>
-          <h1 style={{ fontSize: "clamp(38px, 6vw, 54px)", margin: "12px 0" }}>Hàn Vân Kiếm Cốt</h1>
-          <p style={{ color: "#8b7652", margin: 0 }}>Chương 31 · Bản minh họa thử nghiệm</p>
-        </div>
-
-        <div className="story" style={{ fontFamily: "Georgia, 'Noto Serif', serif", fontSize: 19, lineHeight: 2.05, color: "#30302d" }}>
-          <p style={{ textIndent: "2em", margin: "0 0 1.25em" }}>
-            Ba ngày sau, Phí Long theo chân đoàn người rời khỏi Hàn Vân Phong. Con đường núi quanh co men theo sườn đá, lúc ẩn lúc hiện giữa những tầng mây mỏng. Cậu đi ở cuối đoàn, thanh kiếm gỗ đeo sau lưng, thỉnh thoảng lại ngẩng đầu nhìn về phía trước.
-          </p>
-          <p style={{ textIndent: "2em", margin: "0 0 1.25em" }}>
-            Phía trước là một quần thể tiên sơn nối tiếp nhau. Mây trắng cuộn quanh những đỉnh núi cao đến mức không nhìn thấy tận cùng. Giữa tầng mây, từng tòa điện các cổ kính ẩn hiện; cầu đá bắc ngang vực sâu, thác nước đổ xuống từ vách núi dựng đứng, xa xa thỉnh thoảng có kiếm quang xé gió bay qua.
-          </p>
-
-          <figure style={{ margin: "38px 0 42px" }}>
-            <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", overflow: "hidden", borderRadius: 5, border: "1px solid #ded8cb", background: "#e8e3d8" }}>
-              <Image src="/images/philong-han-van.webp" alt="Quần thể tiên sơn và kiến trúc tu luyện giữa biển mây" fill priority sizes="(max-width: 900px) 100vw, 850px" style={{ objectFit: "cover" }} />
-            </div>
-            <figcaption style={{ textAlign: "center", color: "#8a8173", fontSize: 11, letterSpacing: ".04em", marginTop: 10 }}>
-              Hàn Vân Phong · Một góc tiên sơn trong thế giới Đông Huyền
-            </figcaption>
-          </figure>
-
-          <p style={{ textIndent: "2em", margin: "0 0 1.25em" }}>
-            Đây là lần đầu tiên Phí Long nhìn thấy một tông môn thực sự. Cậu từng nghĩ Hàn Vân Phong đã đủ rộng lớn; đến hôm nay mới hiểu, những gì mình từng nhìn thấy chẳng qua chỉ là một góc nhỏ của thiên địa.
-          </p>
-          <p style={{ textIndent: "2em", margin: "0 0 1.25em" }}>
-            Một tiếng chuông trầm vọng qua biển mây. Đoàn người phía trước đồng loạt dừng bước. Trên đỉnh núi xa, cánh cổng đá cao hàng chục trượng chậm rãi mở ra, để lộ con đường lát bạch ngọc dẫn vào sơn môn.
-          </p>
-          <p style={{ textIndent: "2em", margin: "0 0 1.25em" }}>
-            Người dẫn đường quay lại nhìn đám hậu bối, giọng không lớn nhưng đủ khiến tất cả im bặt: “Từ đây trở đi, nói ít, nhìn nhiều. Có những thứ ở nơi này, các ngươi chỉ cần nhìn một lần cũng chưa chắc hiểu được.”
-          </p>
-        </div>
-
-        <div style={{ marginTop: 52, paddingTop: 22, borderTop: "1px solid #e7e5df", display: "flex", justifyContent: "space-between", color: "#8a8173", fontSize: 12 }}>
-          <span>TIÊN THƯ CÁC</span>
-          <span>Bản xem thử · Chưa phải chương canon</span>
+          <h1 style={{ fontSize: "clamp(30px, 5vw, 42px)", lineHeight: 1.35, margin: "14px 0 10px" }}>Chương 31: Hàn Vân Kiếm Cốt</h1>
+        </header>
+        <div style={{ fontFamily: "Georgia, 'Noto Serif', serif", fontSize: 18, lineHeight: 2.05, color: "var(--foreground, #30302d)" }}>
+          {paragraphs.map((p, i) => <p key={i} style={{ textIndent: "2em", margin: "0 0 1.2em" }}>{p}</p>)}
         </div>
       </article>
     </main>
