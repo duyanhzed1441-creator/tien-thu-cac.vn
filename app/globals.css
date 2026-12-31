@@ -70,3 +70,5 @@ h1 em{color:var(--gold);font-style:normal}
 .chapter-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:25px}.hero-art{height:190px}.grid{grid-template-columns:1fr 1fr}.detail,.adminlayout{grid-template-columns:1fr}.detail .cover{height:230px}.links{gap:12px}.nav{height:70px}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 32px)}.hero h1{font-size:43px}.sectionhead{align-items:start;flex-direction:column}.reader{padding:0 17px;margin-top:28px}.reader h1{font-size:35px}.story{font-size:17px;line-height:1.9}.brand small{display:none}}
+
+.locked-chapter{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#85817a;cursor:not-allowed;background:rgba(0,0,0,.015)}.locked-chapter .small{font-size:9px;letter-spacing:1px;white-space:nowrap;color:#8a806d}
